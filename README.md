@@ -47,7 +47,7 @@ productivity-dashboard/
 2. Go to repository Settings → Pages
 3. Select the branch (usually `main`) and root folder
 4. Click Save
-5. Your site will be live at `https://yourusername.github.io/repository-name`
+5. Your site will be live at `https://hzaljihat.github.io/CodingCamp-20Apr26-Aljihat_Hasannudin/`
 
 ## Usage
 
