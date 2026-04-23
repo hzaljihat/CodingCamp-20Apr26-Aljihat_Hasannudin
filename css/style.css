@@ -1,0 +1,283 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+body {
+    font-family: 'VT323', monospace;
+}
+
+/* Retro CRT Effect - Disabled flicker */
+.crt-effect {
+    position: relative;
+}
+
+/* Retro Box Shadow */
+.retro-shadow {
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.3);
+}
+
+.retro-shadow:hover {
+    box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4);
+    transform: translate(-2px, -2px);
+}
+
+/* Pixel Border */
+.pixel-border {
+    border: 4px solid;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #000 0px,
+        #000 10px,
+        transparent 10px,
+        transparent 20px
+    ) 4;
+}
+
+/* Retro Button */
+.retro-btn {
+    position: relative;
+    transition: all 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.retro-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* Scanline Effect */
+@keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+.scanline {
+    position: relative;
+    overflow: hidden;
+}
+
+.scanline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: scanline 3s linear infinite;
+    pointer-events: none;
+}
+
+/* Retro Glow Text - Reduced */
+.retro-glow {
+    text-shadow: 
+        0 0 5px currentColor,
+        0 0 10px currentColor;
+}
+
+/* Retro Card Hover */
+.retro-card {
+    transition: all 0.3s ease;
+}
+
+.retro-card:hover {
+    transform: translate(-4px, -4px);
+}
+
+/* Light Mode - Soft Colorful Shadow Effects */
+.greeting-section:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(0, 217, 192, 0.4),
+        0 8px 40px rgba(0, 217, 192, 0.3);
+    border-color: rgba(0, 217, 192, 0.6) !important;
+}
+
+.bg-retro-purple:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(155, 89, 182, 0.4),
+        0 8px 40px rgba(155, 89, 182, 0.3);
+    border-color: rgba(155, 89, 182, 0.6) !important;
+}
+
+.bg-retro-yellow:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(255, 193, 7, 0.5),
+        0 8px 40px rgba(255, 193, 7, 0.4);
+    border-color: rgba(255, 193, 7, 0.6) !important;
+}
+
+.bg-retro-teal:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(0, 217, 192, 0.4),
+        0 8px 40px rgba(0, 217, 192, 0.3);
+    border-color: rgba(0, 217, 192, 0.6) !important;
+}
+
+.bg-retro-pink:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(255, 107, 157, 0.4),
+        0 8px 40px rgba(255, 107, 157, 0.3);
+    border-color: rgba(255, 107, 157, 0.6) !important;
+}
+
+/* Light Mode - Button Hover */
+.retro-btn:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.2);
+    filter: brightness(1.1) saturate(1.3);
+    transform: translate(-2px, -2px);
+}
+
+.retro-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* Light Mode - Todo Items */
+.todo-item-neon:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(255, 107, 53, 0.3),
+        0 8px 40px rgba(255, 107, 53, 0.2);
+    border-color: rgba(255, 107, 53, 0.5) !important;
+    background-color: rgba(255, 107, 53, 0.05);
+}
+
+/* Light Mode - Link Items */
+.link-item-neon:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 20px rgba(155, 89, 182, 0.3),
+        0 8px 40px rgba(155, 89, 182, 0.2);
+    border-color: rgba(155, 89, 182, 0.5) !important;
+    background-color: rgba(155, 89, 182, 0.05);
+}
+
+/* Settings button hover */
+#settingsBtn:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 4px 15px rgba(255, 107, 53, 0.4);
+    filter: brightness(1.1);
+}
+
+/* Dark Mode - Neon Glow Effects */
+.dark .greeting-section:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(0, 217, 192, 0.8),
+        0 0 60px rgba(0, 217, 192, 0.6),
+        0 0 90px rgba(0, 217, 192, 0.4),
+        inset 0 0 20px rgba(0, 217, 192, 0.2);
+    border-color: rgba(0, 217, 192, 0.8) !important;
+}
+
+.dark .bg-retro-purple:hover,
+.dark .bg-retro-brown:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(155, 89, 182, 0.9),
+        0 0 60px rgba(155, 89, 182, 0.6),
+        0 0 90px rgba(155, 89, 182, 0.4),
+        inset 0 0 20px rgba(155, 89, 182, 0.2);
+    border-color: rgba(155, 89, 182, 0.8) !important;
+}
+
+.dark .bg-retro-yellow:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 217, 61, 0.9),
+        0 0 60px rgba(255, 217, 61, 0.6),
+        0 0 90px rgba(255, 217, 61, 0.4),
+        inset 0 0 20px rgba(255, 217, 61, 0.2);
+    border-color: rgba(255, 217, 61, 0.8) !important;
+}
+
+.dark .bg-retro-teal:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(0, 217, 192, 0.9),
+        0 0 60px rgba(0, 217, 192, 0.6),
+        0 0 90px rgba(0, 217, 192, 0.4),
+        inset 0 0 20px rgba(0, 217, 192, 0.2);
+    border-color: rgba(0, 217, 192, 0.8) !important;
+}
+
+.dark .bg-retro-pink:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 107, 157, 0.9),
+        0 0 60px rgba(255, 107, 157, 0.6),
+        0 0 90px rgba(255, 107, 157, 0.4),
+        inset 0 0 20px rgba(255, 107, 157, 0.2);
+    border-color: rgba(255, 107, 157, 0.8) !important;
+}
+
+/* Dark Mode - Button Neon */
+.dark .retro-btn:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 20px currentColor,
+        0 0 40px currentColor,
+        0 0 60px currentColor;
+    filter: brightness(1.2);
+}
+
+.dark .retro-btn:active {
+    box-shadow: 
+        2px 2px 0px rgba(0, 0, 0, 0.3),
+        0 0 15px currentColor,
+        0 0 30px currentColor;
+}
+
+/* Dark Mode - Todo Items Neon */
+.dark .todo-item-neon:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(255, 107, 53, 0.8),
+        0 0 50px rgba(255, 107, 53, 0.5),
+        0 0 75px rgba(255, 107, 53, 0.3),
+        inset 0 0 15px rgba(255, 107, 53, 0.2);
+    border-color: rgba(255, 107, 53, 0.8) !important;
+}
+
+/* Dark Mode - Link Items Neon */
+.dark .link-item-neon:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(155, 89, 182, 0.8),
+        0 0 50px rgba(155, 89, 182, 0.5),
+        0 0 75px rgba(155, 89, 182, 0.3),
+        inset 0 0 15px rgba(155, 89, 182, 0.2);
+    border-color: rgba(155, 89, 182, 0.8) !important;
+}
+
+/* Dark Mode - Settings Button Neon */
+.dark #settingsBtn:hover {
+    box-shadow: 
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 107, 53, 0.9),
+        0 0 40px rgba(255, 107, 53, 0.6),
+        0 0 60px rgba(255, 107, 53, 0.4);
+    filter: brightness(1.2);
+}
+
+/* Timer and Clock Text Shadow */
+.timer-shadow {
+    text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+}
+
+.clock-shadow {
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* Background Pattern */
+.bg-pattern {
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 2px);
+}

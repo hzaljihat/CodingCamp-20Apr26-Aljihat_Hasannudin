@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        retro: {
+                            cream: '#FFF8E7',
+                            orange: '#FF6B35',
+                            teal: '#00D9C0',
+                            purple: '#9B59B6',
+                            pink: '#FF6B9D',
+                            yellow: '#FFD93D',
+                            brown: '#6C5B7B',
+                        }
+                    },
+                    fontFamily: {
+                        'retro': ['"Press Start 2P"', 'cursive'],
+                        'arcade': ['"VT323"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-retro-cream dark:bg-gray-900 text-gray-900 dark:text-retro-cream transition-colors duration-300 min-h-screen bg-pattern">
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+        <!-- Settings Panel -->
+        <div class="fixed top-3 sm:top-5 right-3 sm:right-5 z-50">
+            <button class="bg-retro-orange dark:bg-retro-purple border-4 border-black dark:border-retro-yellow rounded-lg w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 text-2xl sm:text-3xl retro-shadow hover:scale-110 transition-all duration-200 flex items-center justify-center font-retro text-xs" id="settingsBtn">⚙</button>
+            <div class="hidden absolute top-14 sm:top-16 md:top-20 right-0 bg-retro-yellow dark:bg-retro-brown border-4 border-black rounded-lg p-4 sm:p-5 md:p-6 min-w-[260px] sm:min-w-[280px] md:min-w-[300px] retro-shadow font-arcade text-lg sm:text-xl overflow-hidden" id="settingsDropdown">
+                <div class="mb-4 sm:mb-5">
+                    <label for="userName" class="block mb-2 font-bold text-black dark:text-retro-yellow uppercase tracking-wider text-sm sm:text-base">Your Name:</label>
+                    <input type="text" id="userName" placeholder="Enter your name" class="w-full px-3 sm:px-4 py-2 sm:py-3 border-4 border-black rounded-lg bg-white dark:bg-gray-800 text-black dark:text-retro-cream focus:outline-none focus:border-retro-orange transition-all text-base sm:text-lg md:text-xl">
+                </div>
+                <div class="mb-4 sm:mb-5">
+                    <label for="pomodoroTime" class="block mb-2 font-bold text-black dark:text-retro-yellow uppercase tracking-wider text-sm sm:text-base">Pomodoro (min):</label>
+                    <input type="number" id="pomodoroTime" min="1" max="60" value="25" class="w-full px-3 sm:px-4 py-2 sm:py-3 border-4 border-black rounded-lg bg-white dark:bg-gray-800 text-black dark:text-retro-cream focus:outline-none focus:border-retro-orange transition-all text-base sm:text-lg md:text-xl">
+                </div>
+                <div>
+                    <label class="flex items-center cursor-pointer group">
+                        <input type="checkbox" id="darkModeToggle" class="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 accent-retro-purple">
+                        <span class="font-bold text-black dark:text-retro-yellow uppercase tracking-wider text-sm sm:text-base">Dark Mode</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Greeting Section -->
+        <section class="greeting-section text-center py-8 sm:py-10 md:py-12 px-4 sm:px-6 md:px-8 bg-retro-teal dark:bg-retro-purple border-4 border-black rounded-lg mb-8 retro-shadow retro-card scanline overflow-hidden">
+            <div class="greeting-time text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-retro text-retro-orange dark:text-retro-yellow mb-4 sm:mb-5 md:mb-6 clock-shadow" id="currentTime">00:00:00</div>
+            <div class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-arcade font-bold text-black dark:text-retro-cream mb-4 sm:mb-5 md:mb-6 uppercase tracking-wide sm:tracking-wider md:tracking-widest px-2" id="currentDate">Monday, January 1, 2024</div>
+            <h1 class="greeting-text text-xl sm:text-2xl md:text-3xl lg:text-4xl font-arcade font-bold text-black dark:text-retro-cream uppercase tracking-wide sm:tracking-wider px-2" id="greeting">Good Morning, User</h1>
+        </section>
+
+        <!-- Focus Timer Section -->
+        <section class="bg-retro-purple dark:bg-retro-brown border-4 border-black rounded-lg p-4 sm:p-6 md:p-10 mb-8 retro-shadow retro-card overflow-hidden">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-retro mb-4 sm:mb-6 md:mb-8 text-retro-yellow dark:text-retro-yellow uppercase text-center">Focus Timer</h2>
+            <div class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-retro text-center text-retro-yellow dark:text-retro-yellow my-6 sm:my-8 md:my-10 timer-shadow" id="timerDisplay">25:00</div>
+            <div class="flex justify-center gap-2 sm:gap-3 md:gap-4 lg:gap-6 flex-wrap px-2">
+                <button class="retro-btn px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 bg-retro-teal dark:bg-retro-orange border-4 border-black text-black dark:text-white font-arcade text-base sm:text-lg md:text-xl lg:text-2xl font-bold rounded-lg retro-shadow" id="startBtn">START</button>
+                <button class="retro-btn px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 bg-retro-yellow dark:bg-retro-pink border-4 border-black text-black dark:text-white font-arcade text-base sm:text-lg md:text-xl lg:text-2xl font-bold rounded-lg retro-shadow" id="stopBtn">STOP</button>
+                <button class="retro-btn px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 bg-retro-orange dark:bg-retro-purple border-4 border-black text-black dark:text-white font-arcade text-base sm:text-lg md:text-xl lg:text-2xl font-bold rounded-lg retro-shadow" id="resetBtn">RESET</button>
+            </div>
+        </section>
+
+        <!-- To-Do List Section -->
+        <section class="bg-retro-yellow dark:bg-retro-brown border-4 border-black rounded-lg p-4 sm:p-6 md:p-10 mb-8 retro-shadow retro-card overflow-hidden">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-retro mb-4 sm:mb-6 md:mb-8 text-black dark:text-retro-teal uppercase text-center">To-Do List</h2>
+            <div class="flex gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6 md:mb-8 flex-col sm:flex-row">
+                <input type="text" id="todoInput" placeholder="Add a new task..." class="flex-1 px-3 sm:px-4 md:px-5 py-3 sm:py-3 md:py-4 border-4 border-black rounded-lg bg-white dark:bg-gray-800 text-black dark:text-retro-cream focus:outline-none focus:border-retro-orange font-arcade text-base sm:text-lg md:text-xl" />
+                <button class="retro-btn px-6 sm:px-7 md:px-8 py-3 sm:py-3 md:py-4 bg-retro-orange dark:bg-retro-teal border-4 border-black text-black dark:text-white font-arcade text-lg sm:text-xl md:text-2xl font-bold rounded-lg retro-shadow whitespace-nowrap" id="addTodoBtn">ADD</button>
+            </div>
+            <ul class="space-y-3 sm:space-y-4" id="todoList"></ul>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="bg-retro-purple dark:bg-retro-brown border-4 border-black rounded-lg p-4 sm:p-6 md:p-10 mb-8 retro-shadow retro-card overflow-hidden">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-retro mb-4 sm:mb-6 md:mb-8 text-retro-yellow dark:text-retro-pink uppercase text-center">Quick Links</h2>
+            <div class="flex gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6 md:mb-8 flex-col sm:flex-row">
+                <input type="text" id="linkName" placeholder="Link name..." class="flex-1 px-3 sm:px-4 md:px-5 py-3 sm:py-3 md:py-4 border-4 border-black rounded-lg bg-white dark:bg-gray-800 text-black dark:text-retro-cream focus:outline-none focus:border-retro-yellow font-arcade text-base sm:text-lg md:text-xl" />
+                <input type="url" id="linkUrl" placeholder="https://example.com" class="flex-1 px-3 sm:px-4 md:px-5 py-3 sm:py-3 md:py-4 border-4 border-black rounded-lg bg-white dark:bg-gray-800 text-black dark:text-retro-cream focus:outline-none focus:border-retro-yellow font-arcade text-base sm:text-lg md:text-xl" />
+                <button class="retro-btn px-6 sm:px-7 md:px-8 py-3 sm:py-3 md:py-4 bg-retro-yellow dark:bg-retro-pink border-4 border-black text-black dark:text-white font-arcade text-lg sm:text-xl md:text-2xl font-bold rounded-lg retro-shadow whitespace-nowrap" id="addLinkBtn">ADD</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4" id="linksContainer"></div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
